@@ -1,109 +1,66 @@
-document.addEventListener('DOMContentLoaded', function() {
-    
-    /* =========================================
-       1. VARIABLES
-       ========================================= */
+/* Shared site controls. Add the confirmed YouTube, Facebook and Instagram URLs here.
+   Empty values are intentionally not shown to visitors. */
+const socialUrls = {
+    youtube: "",
+    facebook: "",
+    instagram: ""
+};
+document.addEventListener('DOMContentLoaded', () => {
     const header = document.querySelector('.header');
     const mobileToggle = document.querySelector('.mobile-toggle');
     const navMenu = document.querySelector('.nav-menu');
-    const navLinks = document.querySelectorAll('.nav-menu a');
-    
-    // Get the icon inside the toggle button safely
-    const toggleIcon = mobileToggle ? mobileToggle.querySelector('i') : null;
-
-    /* =========================================
-       2. MOBILE MENU LOGIC
-       ========================================= */
-    // Toggle Menu on Hamburger Click
-    if (mobileToggle) {
-        mobileToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-            
-            // Switch Icon
-            if (navMenu.classList.contains('active')) {
-                toggleIcon.classList.remove('fa-bars');
-                toggleIcon.classList.add('fa-times');
-            } else {
-                toggleIcon.classList.remove('fa-times');
-                toggleIcon.classList.add('fa-bars');
-            }
-        });
+    const toggleIcon = mobileToggle?.querySelector('i');
+    function setMenu(open) {
+        if (!navMenu || !mobileToggle) return;
+        navMenu.classList.toggle('active', open);
+        mobileToggle.setAttribute('aria-expanded', String(open));
+        mobileToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        toggleIcon?.classList.toggle('fa-bars', !open);
+        toggleIcon?.classList.toggle('fa-times', open);
     }
-
-    // Close Menu when a Link is clicked
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            navMenu.classList.remove('active');
-            if (toggleIcon) {
-                toggleIcon.classList.remove('fa-times');
-                toggleIcon.classList.add('fa-bars');
-            }
-        });
-    });
-
-    /* =========================================
-       3. HEADER SHADOW ON SCROLL
-       ========================================= */
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            header.style.boxShadow = "0 4px 6px -1px rgba(0, 0, 0, 0.1)";
-        } else {
-            header.style.boxShadow = "none";
+    mobileToggle?.addEventListener('click', () => setMenu(!navMenu?.classList.contains('active')));
+    navMenu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && navMenu?.classList.contains('active')) {
+            setMenu(false); mobileToggle?.focus();
         }
     });
-
-    /* =========================================
-       4. FORMSPREE AJAX SUBMISSION
-       ========================================= */
+    window.addEventListener('scroll', () => {
+        if (header) header.style.boxShadow = window.scrollY > 50 ? '0 4px 6px -1px rgba(0,0,0,.1)' : 'none';
+    }, {passive:true});
+    document.querySelectorAll('[data-social]').forEach(a => {
+        const url = socialUrls[a.dataset.social];
+        if (typeof url === 'string' && url.startsWith('https://')) { a.href = url; a.hidden = false; }
+    });
+    document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
     const form = document.getElementById('contact-form');
     const status = document.getElementById('form-status');
-
     if (form) {
-        form.addEventListener('submit', async (event) => {
-            event.preventDefault(); // Stop page from reloading
-            
-            const data = new FormData(event.target);
-            
-            // Show loading state
-            if (status) {
-                status.innerHTML = "Sending...";
-                status.className = "form-status"; 
-            }
-
+        const submit = form.querySelector('button[type="submit"]');
+        form.addEventListener('submit', async event => {
+            event.preventDefault();
+            if (submit?.disabled) return;
+            if (submit) submit.disabled = true;
+            const show = (message, type = '') => {
+                if (status) { status.textContent = message; status.className = 'form-status ' + type; }
+            };
+            show('Sending…');
             try {
-                const response = await fetch(event.target.action, {
-                    method: form.method,
-                    body: data,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
+                const response = await fetch(form.action, {
+                    method: form.method, body: new FormData(form),
+                    headers: {'Accept':'application/json'}
                 });
-
                 if (response.ok) {
-                    // Success!
-                    if (status) {
-                        status.innerHTML = "Thanks! We have received your inquiry and will be in touch shortly.";
-                        status.className = "form-status success"; // Green styling
-                    }
-                    form.reset(); // Clear the form
+                    show('Thanks! We have received your inquiry and will be in touch shortly.', 'success');
+                    form.reset();
                 } else {
-                    // Error from Formspree
-                    const result = await response.json();
-                    if (status) {
-                        if (result.errors) {
-                            status.innerHTML = result.errors.map(error => error.message).join(", ");
-                        } else {
-                            status.innerHTML = "Oops! There was a problem submitting your form.";
-                        }
-                        status.className = "form-status error"; // Red styling
-                    }
+                    const result = await response.json().catch(() => ({}));
+                    show(result.errors?.map(e => e.message).join(', ') || 'There was a problem submitting your inquiry. Please try again or contact us by email.', 'error');
                 }
-            } catch (error) {
-                // Network error
-                if (status) {
-                    status.innerHTML = "Oops! There was a network problem.";
-                    status.className = "form-status error";
-                }
+            } catch {
+                show('There was a network problem. Please try again or contact us by email.', 'error');
+            } finally {
+                if (submit) submit.disabled = false;
             }
         });
     }
