@@ -716,3 +716,27 @@ html { scroll-padding-top: 120px; }
 @media (max-width: 1100px) {
   .nav-menu:not(.active) .dropdown-menu { visibility:hidden; }
 }
+
+/* Final review: application and policy pages */
+.review-list { list-style:disc; padding-left:1.25rem; margin:16px 0 22px; color:#475569; }
+.review-list li { margin:7px 0; }
+.review-table { min-width:0; }
+.review-table td { min-width:0; }
+.review-table th,.review-table td { overflow-wrap:normal; }
+.review-photo { margin:0; }
+.review-photo img { width:100%; max-height:380px; object-fit:cover; border-radius:16px; }
+.photo-caption { color:#64748b; font-size:.78rem; margin:8px 0 0; line-height:1.45; }
+.photo-caption a,.form-privacy a,.policy-content a:not(.btn-primary):not(.btn-secondary) { color:#0369a1; text-decoration:underline; }
+.product-hero-media { margin:0; }
+.review-steps { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.policy-hero { padding:52px 0; }
+.policy-hero h1 { font-size:clamp(2rem,5vw,3.25rem); }
+.policy-content { padding-top:36px; padding-bottom:60px; }
+.policy-block { margin:0 0 32px; scroll-margin-top:128px; }
+.policy-block h2 { font-size:clamp(1.3rem,3vw,1.65rem); margin:0 0 12px; letter-spacing:-.02em; }
+.policy-block h4 { font-size:1rem; margin-bottom:10px; }
+.policy-block .btn-primary { white-space:normal; }
+.policy-block .spec-table-wrapper { margin:16px 0; }
+.form-privacy { color:#64748b; font-size:.78rem; line-height:1.45; margin:10px 0 0; }
+@media(max-width:900px) { .review-steps { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .review-steps { grid-template-columns:1fr; } .review-table th,.review-table td { padding:10px 8px; font-size:.83rem; } .policy-hero { padding:32px 0; } .policy-content { padding-top:28px; } }
