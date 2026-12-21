@@ -740,3 +740,6 @@ html { scroll-padding-top: 120px; }
 .form-privacy { color:#64748b; font-size:.78rem; line-height:1.45; margin:10px 0 0; }
 @media(max-width:900px) { .review-steps { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:600px) { .review-steps { grid-template-columns:1fr; } .review-table th,.review-table td { padding:10px 8px; font-size:.83rem; } .policy-hero { padding:32px 0; } .policy-content { padding-top:28px; } }
+
+.policy-content .review-photo, .narrow-content > .review-photo { margin:18px 0 24px; }
+.machine-photo img { object-fit:contain; max-height:380px; background:#f8fafc; }

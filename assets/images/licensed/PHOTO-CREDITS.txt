@@ -1,2 +1,7 @@
 polycarbonate-greenhouse.webp — converted to WebP from Polycarbonate Greenhouse-00.jpg, uploaded by Sydneysell, photo dated 15 October 2009. Public domain (copyright holder dedicated the work to the public domain). Source: https://commons.wikimedia.org/wiki/File:Polycarbonate_Greenhouse-00.jpg
 Used as an illustrative application example, not a Yevro installation.
+
+polycarbonate-roof-detail.webp — Tellado de policarbonato.jpg, Mark Gasoline, 8 August 2024. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Resized and converted to WebP. Source: https://commons.wikimedia.org/wiki/File:Tellado_de_policarbonato.jpg
+
+polycarbonate-machine-guard.webp — Polycarbonate-guarding-range-by-Accessafe.jpg, Machine Guardian, 12 September 2023. CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Converted to WebP; adapted image remains CC BY-SA 4.0. Source: https://commons.wikimedia.org/wiki/File:Polycarbonate-guarding-range-by-Accessafe.jpg
+All images are application examples; they do not represent Yevro installations or endorsements.
