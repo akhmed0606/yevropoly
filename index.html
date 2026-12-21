@@ -58,7 +58,7 @@
         .industry-cards { grid-template-columns:repeat(3,minmax(0,1fr)); }
         @media (max-width:900px) { #industries .industry-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
         @media (max-width:600px) { .quality-checklist ul,#industries .industry-cards { grid-template-columns:1fr; } }
-    </style>
+    body { --spacing:58px; } .hero {height:auto;min-height:410px;padding:70px 0;text-align:left;} .hero-content {max-width:1100px;width:100%;} .hero h1 {font-size:clamp(2rem,4vw,3rem);max-width:720px;text-shadow:none;} .hero-lead {margin-left:0;max-width:640px;} .hero-actions {justify-content:flex-start;} h2 {font-size:clamp(1.5rem,3vw,2rem);margin-bottom:24px;} .new-card {border-radius:6px;box-shadow:none;} .new-card-content {padding:20px;} .new-card-content h3 {font-size:1.15rem;} .supply-grid article {border-top:2px solid #94a3b8;padding:18px 0 0;} .supply-grid h3 {font-size:1.15rem;} .home-note {font-size:.9rem;margin:16px 0 0;} .quote-card,.quote-help {border-radius:6px;box-shadow:none;} .section-title {margin-bottom:28px;} @media(max-width:768px){body {--spacing:40px;} .hero {min-height:0;padding:48px 0;} .row {gap:24px;} .hero-actions {justify-content:stretch;}} .optional-order {margin:12px 0;} .optional-order summary {cursor:pointer;font-weight:600;margin-bottom:12px;color:#0369a1;} </style>
 </head>
 <body>
     <header class="header">
@@ -83,8 +83,8 @@
             <div class="overlay"></div>
         </div>
         <div class="container hero-content">
-            <h1>Polycarbonate Sheets in Calgary. Wholesale Across Canada.</h1>
-            <p class="hero-lead">Buy solid and multiwall polycarbonate sheets with Calgary-area pickup and delivery across Western Canada. For larger orders, request factory-direct pricing for shipments to Canada or the United States.</p>
+            <h1>Polycarbonate Sheets &amp; Profiles</h1>
+            <p class="hero-lead">Calgary-area supply and Western Canadian delivery. Wholesale and factory-direct orders across Canada and the United States.</p>
             <div class="hero-actions"><a href="#contact" class="btn btn-primary">Request Pricing &amp; Availability</a><a href="/warehouse-inventory" class="btn-secondary">Explore Local Supply</a></div>
         </div>
     </section>
@@ -94,235 +94,27 @@
     
 
 
-    <section id="warehouse-inventory" class="section bg-white border-bottom"><div class="container"><div class="section-title"><h2>Buy the Quantity Your Business Needs</h2></div><div class="new-card-grid cols-3"><article class="new-card"><img src="assets/images/products/yevro-multiwall-colors.webp" alt="Multiwall polycarbonate sheet samples" loading="lazy" width="540" height="320"><div class="new-card-content"><h3>Calgary-Area Polycarbonate Supply</h3><p>Need individual sheets or material for a project? Contact us for current availability, local pickup and delivery.</p><a class="inline-link" href="#contact">Check Stock &amp; Pricing <span aria-hidden="true">→</span></a></div></article><article class="new-card"><img src="assets/images/products/yevro-factory-pallets.webp" alt="Pallets of polycarbonate sheets at manufacturing facility" loading="lazy" width="540" height="320"><div class="new-card-content"><h3>Wholesale Supply</h3><p>Buy pallets and bulk quantities for resale, manufacturing or commercial projects. Request volume pricing based on your requirements.</p><a class="inline-link" href="/#contact">Request Wholesale Pricing <span aria-hidden="true">→</span></a></div></article><article class="new-card"><img src="assets/images/polycarbonate-sheet-supplier-loading-delivery.jpg" alt="Polycarbonate sheet pallets prepared for freight" loading="lazy" width="540" height="320"><div class="new-card-content"><h3>Direct Factory Shipments</h3><p>Order larger quantities, custom dimensions and specific thicknesses directly from production. Available by quote for Canadian and US businesses.</p><a class="inline-link" href="/container-program">Explore Factory-Direct Supply <span aria-hidden="true">→</span></a></div></article></div></div></section>
-    <section id="products" class="section bg-white">
+    <main>
+<section id="products" class="section bg-white border-bottom"><div class="container"><h2>Products</h2><div class="new-card-grid cols-3">
+<article class="new-card"><img src="assets/images/products/yevro-multiwall-colors.webp" alt="Multiwall sheet samples" loading="lazy"><div class="new-card-content"><h3>Multiwall Polycarbonate</h3><p>4–20 mm sheets for greenhouses, roofing and insulated glazing. Standard and custom sizes.</p><a class="inline-link" href="/multiwall">View specifications &rarr;</a></div></article>
+<article class="new-card"><img src="assets/images/products/yevro-solid-colors.webp" alt="Solid sheet colour samples" loading="lazy"><div class="new-card-content"><h3>Solid Polycarbonate</h3><p>2–12 mm clear and tinted sheets for fabrication, protective barriers and architectural glazing.</p><a class="inline-link" href="/solid-polycarbonate">View specifications &rarr;</a></div></article>
+<article class="new-card" id="accessories"><img src="assets/images/products/yevro-profile-systems.webp" alt="Polycarbonate profile samples" loading="lazy"><div class="new-card-content"><h3>Profiles &amp; Accessories</h3><p>H and U channels, snap caps and sealing accessories. Available separately or with sheets.</p><a class="inline-link" href="/polycarbonate-profiles">View profiles &rarr;</a></div></article>
+</div></div></section>
+<section id="warehouse-inventory" class="section bg-light border-bottom"><div class="container"><h2>Supply Options</h2><div class="new-card-grid cols-3 supply-grid">
+<article><h3>Local Supply</h3><p>Individual sheets and project quantities. Contact us for Calgary-area pickup and Western Canadian delivery.</p><a class="inline-link" href="/warehouse-inventory">Check availability &rarr;</a></article>
+<article id="logistics"><h3>Wholesale</h3><p>Pallet and bulk orders for contractors, manufacturers and distributors across Canada.</p><a class="inline-link" href="/logistics-delivery">Delivery options &rarr;</a></article>
+<article id="factory-direct"><h3>Factory-Direct</h3><p>Custom production and container shipments to Canada and the United States by quote.</p><a class="inline-link" href="/container-program">Container program &rarr;</a></article>
+</div></div></section>
+<section id="industries" class="section bg-white border-bottom"><div class="container"><h2>Applications</h2><div class="new-card-grid cols-3">
+<article class="new-card" id="greenhouses"><img src="assets/images/licensed/polycarbonate-greenhouse.webp" alt="Greenhouse glazing" loading="lazy"><div class="new-card-content"><h3>Greenhouses</h3><p>Multiwall panels for commercial and residential greenhouses.</p><a class="inline-link" href="/greenhouse-polycarbonate-panels">Greenhouse panels &rarr;</a></div></article>
+<article class="new-card" id="roofing"><img src="assets/images/polycarbonate-roofing-skylight-panels.jpg" alt="Translucent roofing" loading="lazy"><div class="new-card-content"><h3>Roofing &amp; Construction</h3><p>Sheets for canopies, skylights, patio covers and commercial roofing.</p><a class="inline-link" href="/polycarbonate-roofing">Roofing sheets &rarr;</a></div></article>
+<article class="new-card" id="industrial-glazing"><img src="assets/images/products/yevro-solid-closeup.webp" alt="Solid sheet material" loading="lazy"><div class="new-card-content"><h3>Industrial &amp; Commercial Glazing</h3><p>Sheet materials for fabrication, machine guards and protective glazing.</p><a class="inline-link" href="/industrial-polycarbonate-glazing">Industrial applications &rarr;</a></div></article>
+</div><span id="fabricators"></span><p id="homeowners" class="home-note">Individual project orders are also welcome. <a class="inline-link" href="#contact">Contact us for availability.</a></p></div></section>
+<section id="why" class="section bg-light border-bottom"><div class="container row"><div class="col-text" id="technical"><h2>Material Quality &amp; Specifications</h2><p>We source sheets made with virgin branded polycarbonate resin. Compare sheet weight, UV protection, light transmission and warranty coverage before ordering.</p><p>Technical data sheets and written manufacturer warranty terms are available upon request.</p><div class="product-actions"><a class="btn-primary" href="#contact">Request Technical Data</a><a class="inline-link" href="/warranty">Warranty terms</a></div></div><div class="col-img"><video controls muted playsinline preload="none" poster="assets/images/Yevro-factory-photo.jpg" style="width:100%;border-radius:6px" aria-label="Manufacturing partner production video"><source src="assets/video/factory.mp4" type="video/mp4"></video><p class="home-note">Production at a manufacturing partner facility.</p></div></div></section>
+<section id="contact" class="section bg-white">
         <div class="container">
             <div class="section-title">
-                <h2>Polycarbonate Sheets &amp; Accessories</h2>
-            </div>
-            <div class="product-block">
-                <div class="product-img">
-                    <img src="assets/images/products/yevro-multiwall-colors.webp" alt="Multiwall Polycarbonate">
-                </div>
-                <div class="product-text">
-                    <h3>Multiwall Polycarbonate Sheets</h3>
-                    <p class="product-desc">Lightweight glazing panels that combine light transmission with thermal insulation. Suitable for greenhouses, patio covers, pergolas, skylights and roofing systems when correctly specified.</p>
-                    <ul class="spec-list">
-                        <li>4 mm, 6 mm, 8 mm and 10 mm twinwall (H-wall)</li>
-                        <li>16 mm and 20 mm X-wall</li>
-                        <li>Clear and tinted options</li>
-                        <li>Co-extruded UV protection on one side (standard)</li>
-                        <li>Standard and custom sheet sizes, including 4 × 8, 4 × 10, 4 × 12, 4 × 16 and 4 × 24 ft by quote</li>
-                        <li>10-year limited manufacturer warranty for applicable UV-protected products (see warranty terms)</li>
-                    </ul>
-                    <div class="tech-note">
-                        <i class="fas fa-info-circle"></i> Ask us to confirm current stock, sheet dimensions and warranty coverage.
-                    </div>
-                    <div class="inline-card-link">
-                        <a href="/multiwall" class="btn-secondary">View Multiwall Specifications</a>
-                        <a href="/#contact" class="btn-primary">Request Pricing</a>
-                    </div>
-                </div>
-            </div>
-
-            <hr class="divider">
-
-            <div class="product-block reverse">
-                <div class="product-img">
-                    <img src="assets/images/products/yevro-solid-colors.webp" alt="Illustrative solid polycarbonate sample colours">
-                </div>
-                <div class="product-text">
-                    <h3>Solid Polycarbonate Sheets</h3>
-                    <p class="product-desc">Clear and tinted impact-resistant sheets for applications where strength, transparency and durability matter. Used in commercial glazing, machine guards, protective barriers, skylights and industrial fabrication.</p>
-                    <ul class="spec-list">
-                        <li>Thicknesses from 2 mm to 12 mm, including 3 mm (approx. 1/8 in) and 6 mm (approx. 1/4 in)</li>
-                        <li>Clear and tinted options</li>
-                        <li>UV protection on both sides for standard UV-protected sheets</li>
-                        <li>High optical clarity</li>
-                        <li>Standard and custom sheet sizes, including 4 × 8 ft and 5 × 10 ft by quote</li>
-                        <li>15-year limited manufacturer warranty for applicable UV-protected products (see warranty terms)</li>
-                    </ul>
-                    <div class="tech-note">
-                        <i class="fas fa-info-circle"></i> Performance and availability vary by product and grade. Request the current technical data sheet (TDS).
-                    </div>
-                    <div class="inline-card-link">
-                        <a href="/solid-polycarbonate" class="btn-secondary">View Solid Sheet Specifications</a>
-                        <a href="/#contact" class="btn-primary">Request Pricing</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="accessories" class="section bg-light border-bottom">
-        <div class="container">
-            <div class="section-title text-center mb-5">
-                <h2>Polycarbonate Profiles &amp; Accessories</h2>
-                <p class="lead-text">Order compatible H joining profiles, U edge profiles, snap cap systems and sealing accessories with your sheets to complete your glazing system. Also available separately, subject to stock.</p>
-            </div>
-            <div class="row-accessories">
-                <div class="acc-col">
-                    <div class="profile-card">
-                        <div class="profile-header">
-                            <h3>H-Profile (Standard)</h3>
-                        </div>
-                        <div class="profile-img-wrapper">
-                            <img src="assets/images/H-channel.jpeg" alt="H-Profile Polycarbonate Joiner">
-                        </div>
-                        <div class="profile-body">
-                            <p><strong>Standard Joiner:</strong> Slide-in connection for joining two sheets. Allows for thermal expansion.</p>
-                            <div class="spacer"></div>
-                            <a href="assets/H-PROFILE.pdf" class="btn-pdf-download" rel="noopener" target="_blank">
-                                <i class="fas fa-file-pdf"></i> View Specs
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="acc-col">
-                    <div class="profile-card">
-                        <div class="profile-header">
-                            <h3>U-Profile (Edge)</h3>
-                        </div>
-                        <div class="profile-img-wrapper">
-                            <img src="assets/images/U-channel.jpeg" alt="U-Profile Polycarbonate Edge Cap">
-                        </div>
-                        <div class="profile-body">
-                            <p><strong>Edge Sealing:</strong> Finishes the sheet edge and helps protect open flutes when used with compatible sealing accessories.</p>
-                            <div class="spacer"></div>
-                            <a href="assets/U-PROFILE.pdf" class="btn-pdf-download" rel="noopener" target="_blank">
-                                <i class="fas fa-file-pdf"></i> View Specs
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="acc-col">
-                    <div class="profile-card">
-                        <div class="profile-header">
-                            <h3>Snap Cap (HSP)</h3>
-                        </div>
-                        <div class="profile-img-wrapper">
-                            <img src="assets/images/chanels-yevro1.jpeg" alt="Polycarbonate Snap Cap Profile">
-                        </div>
-                        <div class="profile-body">
-                            <p><strong>Structural Glazing:</strong> A two-piece connector for joining compatible multiwall sheets.</p>
-                            <div class="spacer"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="accessories-cta-wrapper">
-                <a href="/polycarbonate-profiles" class="btn btn-primary">View Profiles &amp; Accessories</a>
-            </div>
-        </div>
-    </section>
-
-    
-    <section id="why" class="section bg-navy border-bottom">
-        <div class="container">
-            <div class="why-head">
-                <h2>Know What You're Paying For</h2>
-                <p>Two polycarbonate sheets of the same thickness can differ in sheet weight, resin quality, UV protection and long-term performance. These differences matter when you are buying material for a customer, a commercial project or your own inventory.</p>
-                <p style="margin-top:16px">We source sheets made with virgin branded polycarbonate resin. We provide technical specifications and manufacturer warranty documents so you can compare materials before committing to an order.</p>
-            </div>
-            <div class="quality-checklist">
-                <h3>What you can verify before buying</h3>
-                <ul>
-                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> Resin grade and material specifications</li>
-                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> Sheet thickness and weight</li>
-                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> UV protection and light transmission</li>
-                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> Manufacturer warranty terms</li>
-                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> Availability, pricing and delivery options</li>
-                </ul>
-                <a href="#technical" class="btn-primary">Request Technical Data</a>
-            </div>
-        </div>
-    </section>
-
-    <section id="industries" class="section bg-white">
-        <div class="container">
-            <div class="section-title"><h2>Polycarbonate for Your Business and Projects</h2></div>
-            <div class="new-card-grid cols-3 industry-cards">
-                <article class="new-card" id="greenhouses"><img src="assets/images/licensed/polycarbonate-greenhouse.webp" alt="Polycarbonate greenhouse glazing" loading="lazy" width="540" height="320"><div class="new-card-content"><h3>Greenhouse Builders &amp; Growers</h3><p>Twinwall and multiwall panels for commercial greenhouses, agricultural buildings and replacement glazing.</p><a class="inline-link" href="/multiwall">View Multiwall Sheets <span aria-hidden="true">→</span></a></div></article>
-                <article class="new-card" id="roofing"><img src="assets/images/polycarbonate-roofing-skylight-panels.jpg" alt="Polycarbonate roof glazing" loading="lazy" width="540" height="320"><div class="new-card-content"><h3>Contractors &amp; Installers</h3><p>Polycarbonate roofing sheets and profiles for patios, pergolas, carports, sunrooms and canopies.</p><a class="inline-link" href="/multiwall">View Roofing Sheet Options <span aria-hidden="true">→</span></a></div></article>
-                <article class="new-card" id="fabricators"><img src="assets/images/products/yevro-solid-closeup.webp" alt="Solid polycarbonate sheet material" loading="lazy" width="540" height="320"><div class="new-card-content"><h3>Fabricators &amp; Manufacturers</h3><p>Solid polycarbonate sheets for cutting, forming, machining and protective glazing.</p><a class="inline-link" href="/solid-polycarbonate">View Solid Sheets <span aria-hidden="true">→</span></a></div></article>
-                <article class="new-card" id="industrial-glazing"><img src="assets/images/app-noisebarrier.jpg" alt="Polycarbonate panels used in commercial glazing" loading="lazy" width="540" height="320"><div class="new-card-content"><h3>Commercial Construction</h3><p>Polycarbonate panels for skylights, canopy systems, partitions and architectural glazing.</p><a class="inline-link" href="/solid-polycarbonate">View Glazing Sheet Options <span aria-hidden="true">→</span></a></div></article>
-                <article class="new-card" id="homeowners"><img src="assets/images/gallery-carport.jpg" alt="Residential covered outdoor space" loading="lazy" width="540" height="320"><div class="new-card-content"><h3>Homeowners &amp; DIY Buyers</h3><p>Individual sheets and accessories for backyard greenhouses and outdoor projects.</p><a class="inline-link" href="/warehouse-inventory">View Supply Options <span aria-hidden="true">→</span></a></div></article>
-            </div>
-        </div>
-    </section>
-
-    
-
-    <section id="logistics" class="section bg-light">
-        <div class="container">
-            <div class="row reverse">
-                <div class="col-text">
-                    <h2>Your Polycarbonate Supplier in Western Canada</h2>
-                    <p>We serve buyers across Western Canada from the Calgary area. Contact us to arrange pickup, local delivery or regional freight.</p>
-                    <p><strong>Alberta:</strong> Calgary, Edmonton, Cochrane, Airdrie, Red Deer, Lethbridge, Medicine Hat and surrounding communities.</p>
-                    <p><strong>British Columbia:</strong> Vancouver, Surrey, Langley, Abbotsford, Chilliwack, Kamloops, Kelowna and other BC destinations by quote.</p>
-                    <p><strong>Saskatchewan &amp; Manitoba:</strong> Ask about freight to Saskatoon, Regina, Winnipeg and other destinations for project and wholesale orders.</p>
-                    <p>Send us your required sheet sizes, quantity and postal code for a delivery quote.</p><a href="#contact" class="btn-secondary">Request Delivery &amp; Pickup Pricing</a>
-                </div>
-                <div class="col-img">
-                    <img loading="lazy" src="assets/images/polycarbonate-sheet-supplier-loading-delivery.jpg" alt="Polycarbonate sheet shipment preparation">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="factory-direct" class="section bg-white border-bottom">
-        <div class="container narrow-content text-center">
-            <h2 class="section-heading">Ordering in Larger Quantities?</h2>
-            <p class="lead-text">Our factory-direct supply program is designed for distributors, manufacturers and commercial buyers who need pallets, full containers or custom production.</p>
-            <p>We arrange orders based on your product specifications, volume, destination and required delivery date. Factory-direct shipments are available by quote for Canada and the United States.</p>
-            <div class="hero-actions"><a href="/container-program" class="btn-primary">Explore Container Program</a><a href="#contact" class="btn-secondary">Request US Factory-Direct Pricing</a></div>
-        </div>
-    </section>
-    
-
-    <section class="section bg-light border-bottom">
-        <div class="container narrow-content text-center">
-            <div class="section-title">
-                <h2>See Where Material Quality Begins</h2>
-                <p>Watch the production process at one of our manufacturing partner facilities. See how raw material becomes finished polycarbonate sheets through extrusion and UV co-extrusion.</p>
-            </div>
-            <div class="video-proof-wrapper">
-                <video controls muted playsinline preload="metadata" >
-                    <source src="assets/video/factory.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-                <div class="video-badges">
-                    <span class="badge-item"><i class="fas fa-check-circle"></i> Virgin Resin Input</span>
-                    <span class="badge-item"><i class="fas fa-check-circle"></i> Sheet extrusion and UV co-extrusion</span>
-                    <span class="badge-item"><i class="fas fa-check-circle"></i> Quality control and testing</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="technical" class="section bg-white border-top">
-        <div class="container">
-            <div class="row">
-                <div class="col-text">
-                    <h2>Review the Specifications Before You Order</h2>
-                    <p>Need to confirm sheet weight, light transmission, insulation, bending radius or UV protection? Request the technical data sheet for your required product and thickness. Written manufacturer warranty documents are also available.</p>
-                   <div class="download-buttons">
-    <a href="#contact" class="btn-download">Request Multiwall TDS</a>
-    <a href="#contact" class="btn-download">Request Solid TDS</a>
-    <a href="/warranty" class="btn-download">View Warranty Terms</a>
-</div>
-                </div>
-                <div class="col-img">
-                    <img src="assets/images/polycarbonate-sheet-uv-protection-film.jpg" alt="Technical Docs" class="rounded-img">
-                </div>
-            </div>
-        </div>
-    </section>
-    <section id="contact" class="section bg-white">
-        <div class="container">
-            <div class="section-title">
-                <h2>Let's Get You a Quote</h2>
+                <h2>Request a Quote</h2>
                 <p>Tell us what you need, where it needs to go and how much material you require. We'll confirm product availability, pricing, lead time and delivery options before you place an order.</p>
             </div>
             <div class="quote-layout">
@@ -345,7 +137,10 @@
                             <label>Company (optional) <input type="text" name="company" placeholder="Business name" autocomplete="organization"></label>
                         </div>
                         <label>Email Address <input type="email" name="email" placeholder="john@company.com" required></label>
-                        <div class="form-row">
+                        <label>Project Details
+                            <textarea name="message" rows="4" placeholder="Describe your requirements, delivery location, or which TDS you need..."></textarea>
+                        </label>
+                        <details class="optional-order"><summary>Additional order details (optional)</summary><div class="form-row">
                             <label>Material Type
                                 <select name="material">
                                     <option value="Multiwall">Multiwall Polycarbonate</option>
@@ -361,10 +156,7 @@
                         <div class="form-row"><label>Supply option<select name="supply_option"><option value="Not sure yet">Not sure yet</option><option value="Warehouse inventory">Warehouse inventory / project order</option><option value="Wholesale">Wholesale / pallet supply</option><option value="Direct factory shipment">Direct factory shipment</option></select></label><label>Pickup / delivery location<input type="text" name="delivery_location" placeholder="City, province/state, postal/ZIP code"></label></div>
         <label class="checkbox-line"><input type="checkbox" name="technical_documents_requested" value="Yes"> Send me the current TDS / technical documentation</label>
                         <label>Country<select name="country"><option value="Canada">Canada</option><option value="United States">United States</option><option value="Other">Other</option></select></label>
-                        <label>Project Details
-                            <textarea name="message" rows="4" placeholder="Describe your requirements, delivery location, or which TDS you need..."></textarea>
-                        </label>
-                        <div class="form-actions">
+                        </details><div class="form-actions">
                             <button type="submit" class="btn-primary">Request Pricing &amp; Availability</button>
                         </div>
                         <div id="form-status" class="form-status" role="status" aria-live="polite"></div><p class="form-privacy">We use your name and email to respond to your inquiry. <a href="/privacy">Privacy Policy</a>.</p>
@@ -374,6 +166,7 @@
             </div>
         </div>
     </section>
+</main>
 
     <footer class="site-footer"><div class="container"><div class="footer-brand"><strong>Yevro Polycarbonate Supply</strong><p>Calgary-area pickup. Western Canadian delivery. Factory-direct shipments by quote to Canada and the United States.</p></div><div class="footer-links"><a href="/">Home</a><a href="/about">About Us</a><a href="/multiwall">Multiwall</a><a href="/solid-polycarbonate">Solid</a><a href="/polycarbonate-profiles">Profiles</a><a href="/warehouse-inventory">Local Stock</a><a href="/logistics-delivery">Delivery &amp; Pickup</a><a href="/container-program">Container Program</a><a href="/logistics-delivery#factory-direct">US Factory-Direct Supply</a><a href="/greenhouse-polycarbonate-panels">Greenhouses</a><a href="/polycarbonate-roofing">Roofing &amp; Patio Covers</a><a href="/industrial-polycarbonate-glazing">Industrial Glazing</a><a href="/warranty">Warranty</a><a href="/#contact">Contact</a></div><div class="social-links" aria-label="Follow Yevro"><a href="https://ca.linkedin.com/company/yevro-polycarbonate" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a><a data-social="youtube" hidden target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube" aria-hidden="true"></i> YouTube</a><a data-social="facebook" hidden target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook" aria-hidden="true"></i> Facebook</a><a data-social="instagram" hidden target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" aria-hidden="true"></i> Instagram</a></div><div class="footer-legal"><a href="/terms">Sales Terms &amp; Policies</a><a href="/privacy">Privacy Policy</a><a href="/assets/images/licensed/PHOTO-CREDITS.txt">Photo credits</a></div><p>&copy; <span data-year>2027</span> Yevro Polycarbonate. All rights reserved.</p></div></footer>
     <script src="script.js"></script>
