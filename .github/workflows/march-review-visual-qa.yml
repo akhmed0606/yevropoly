@@ -1,0 +1,31 @@
+name: March review visual QA (no deployment)
+on:
+  push:
+    branches: [march-2027-visual-qa]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Render and test unpublished HTML files
+        run: |
+          python -u .qa/serve.py > /tmp/yevro-server.log 2>&1 &
+          for i in {1..15}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node .qa/visual.cjs
+      - name: Save screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: march-review-visual-qa
+          path: qa-results/
+          retention-days: 7
