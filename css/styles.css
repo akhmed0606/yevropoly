@@ -678,12 +678,12 @@ html { scroll-padding-top: 120px; }
 .product-quote-panel > *, .quote-layout > *, .form-row > * { min-width:0; }
 .form input, .form select, .form textarea { max-width:100%; }
 #why .why-cards { grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)) !important; }
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .header { height:100px; }
   .header .logo img { height:84px; }
   .mobile-toggle { display:block; }
-  .nav-menu { display:flex; position:fixed; inset:100px auto 0 0; width:min(100%,420px); height:calc(100dvh - 100px); background:white; padding:20px 24px; border-right:1px solid var(--border); flex-direction:column; overflow:auto; visibility:hidden; transform:translateX(-100%); transition:transform .2s, visibility .2s; z-index:999; }
-  .nav-menu.active { visibility:visible; transform:translateX(0); }
+  .nav-menu { display:flex; position:fixed; inset:100px auto 0 0; width:min(100%,420px); height:calc(100dvh - 100px); background:white; padding:20px 24px; border-right:1px solid var(--border); flex-direction:column; overflow:auto; visibility:hidden; transform:translateX(-100%); transition:transform .2s; pointer-events:none; z-index:999; }
+  .nav-menu.active { visibility:visible; transform:translateX(0); pointer-events:auto; }
   .nav-menu > ul { flex-direction:column; align-items:stretch; gap:8px; width:100%; }
   .nav-menu > ul > li { white-space:normal; }
   .nav-menu > ul > li > a { display:block; padding:10px 0; border-bottom:1px solid var(--border); font-size:1rem; }
@@ -713,7 +713,7 @@ html { scroll-padding-top: 120px; }
 .mobile-toggle::before { content:""; display:block; width:24px; height:2px; margin:0 auto; background:currentColor; box-shadow:0 -7px currentColor,0 7px currentColor; }
 .mobile-toggle[aria-expanded="true"]::before { transform:rotate(45deg); box-shadow:none; }
 .mobile-toggle[aria-expanded="true"]::after { content:""; display:block; width:24px; height:2px; position:absolute; top:calc(50% - 1px); left:calc(50% - 12px); background:currentColor; transform:rotate(-45deg); }
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .nav-menu:not(.active) .dropdown-menu { visibility:hidden; }
 }
 
@@ -731,7 +731,7 @@ html { scroll-padding-top: 120px; }
 .review-steps { grid-template-columns:repeat(4,minmax(0,1fr)); }
 .policy-hero { padding:52px 0; }
 .policy-hero h1 { font-size:clamp(2rem,5vw,3.25rem); }
-.policy-content { padding-top:36px; padding-bottom:60px; }
+.policy-content { padding:36px 20px 60px; }
 .policy-block { margin:0 0 32px; scroll-margin-top:128px; }
 .policy-block h2 { font-size:clamp(1.3rem,3vw,1.65rem); margin:0 0 12px; letter-spacing:-.02em; }
 .policy-block h4 { font-size:1rem; margin-bottom:10px; }
@@ -743,3 +743,11 @@ html { scroll-padding-top: 120px; }
 
 .policy-content .review-photo, .narrow-content > .review-photo { margin:18px 0 24px; }
 .machine-photo img { object-fit:contain; max-height:380px; background:#f8fafc; }
+
+/* Visual QA: keep branding legible without changing the original logo artwork. */
+.header .logo { position:relative; width:150px; height:66px; overflow:hidden; display:block; }
+.header .logo img { position:absolute; width:190px; height:190px; max-width:none; left:50%; top:50%; transform:translate(-50%,-50%); border-radius:0; }
+@media(max-width:1200px) {
+  .header .logo { width:130px; height:60px; }
+  .header .logo img { width:166px; height:166px; }
+}
