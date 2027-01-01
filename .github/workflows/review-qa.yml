@@ -1,7 +1,7 @@
 name: Review branch browser QA
 on:
   push:
-    branches: [ux-seo-foundation-2027]
+    branches: [ux-seo-foundation-2027, commercial-seo-2027]
     paths:
       - '**.html'
       - 'css/**'
