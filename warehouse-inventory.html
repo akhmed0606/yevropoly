@@ -23,22 +23,9 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://yevropolycarbonate.ca/"}, {"@type": "ListItem", "position": 2, "name": "Polycarbonate Sheets in Calgary & Alberta", "item": "https://yevropolycarbonate.ca/warehouse-inventory"}]}</script>
 </head>
 <body class="product-page">
-<header class="header">
-        <div class="container nav-container">
-            <a href="/" class="logo">
-                <img src="assets/logo.png" alt="Yevro Polycarbonate">
-            </a>
-            <button class="mobile-toggle" type="button" aria-label="Open navigation" aria-controls="main-nav" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button>
-             <nav class="nav-menu" id="main-nav" aria-label="Main navigation"><ul>
-        <li><a href="/">Home</a></li><li><a href="/about">About Us</a></li>
-        <li class="nav-dropdown"><a href="/#products" class="nav-dropdown-link">Products <i class="fas fa-chevron-down" aria-hidden="true"></i></a><ul class="dropdown-menu"><li><a href="/multiwall">Multiwall Polycarbonate</a></li><li><a href="/solid-polycarbonate">Solid Polycarbonate</a></li><li><a href="/polycarbonate-profiles">Profiles &amp; Accessories</a></li></ul></li>
-        <li><a href="/warehouse-inventory" class="active-link" aria-current="page">Local Stock</a></li>
-        <li class="nav-dropdown"><a href="/logistics-delivery" class="nav-dropdown-link">Supply Options <i class="fas fa-chevron-down" aria-hidden="true"></i></a><ul class="dropdown-menu"><li><a href="/logistics-delivery">Logistics &amp; Delivery</a></li><li><a href="/container-program">Container Program</a></li><li><a href="/logistics-delivery#factory-direct">US Factory-Direct Supply</a></li></ul></li>
-        <li class="nav-dropdown"><a href="/#industries" class="nav-dropdown-link">Applications <i class="fas fa-chevron-down" aria-hidden="true"></i></a><ul class="dropdown-menu"><li><a href="/greenhouse-polycarbonate-panels">Greenhouse Panels</a></li><li><a href="/polycarbonate-roofing">Roofing &amp; Patio Covers</a></li><li><a href="/industrial-polycarbonate-glazing">Industrial &amp; Commercial Glazing</a></li></ul></li>
-        <li><a href="/warranty">Warranty</a></li><li><a href="/#contact" class="btn-nav">Contact Us</a></li></ul></nav>
-        </div>
-    </header>
-<main id="local-stock-content">
+    <a class="skip-link" href="#local-stock-content">Skip to content</a>
+<header class="header"><div class="container nav-container"><a href="/" class="logo"><img src="/assets/logo.png" alt="Yevro Polycarbonate"></a><a href="/#contact" class="mobile-quote">Get a quote</a><button class="mobile-toggle" type="button" aria-label="Open navigation" aria-controls="main-nav" aria-expanded="false"></button><nav class="nav-menu" id="main-nav" aria-label="Main navigation"><ul><li class="nav-dropdown"><a href="/#products" class="nav-dropdown-link">Products</a><button type="button" class="nav-disclosure" aria-label="Toggle Products menu" aria-expanded="false" aria-controls="nav-submenu-0"><span aria-hidden="true">⌄</span></button><ul class="dropdown-menu" id="nav-submenu-0"><li><a href="/multiwall">Multiwall Polycarbonate</a></li><li><a href="/solid-polycarbonate">Solid Polycarbonate</a></li><li><a href="/polycarbonate-profiles">Profiles &amp; Accessories</a></li></ul></li><li><a href="/warehouse-inventory" aria-current="page">Local Stock</a></li><li class="nav-dropdown"><a href="/logistics-delivery" class="nav-dropdown-link">Supply Options</a><button type="button" class="nav-disclosure" aria-label="Toggle Supply Options menu" aria-expanded="false" aria-controls="nav-submenu-2"><span aria-hidden="true">⌄</span></button><ul class="dropdown-menu" id="nav-submenu-2"><li><a href="/logistics-delivery">Logistics &amp; Delivery</a></li><li><a href="/container-program">Container Program</a></li><li><a href="/logistics-delivery#factory-direct">US Factory-Direct Supply</a></li></ul></li><li class="nav-dropdown"><a href="/#industries" class="nav-dropdown-link">Applications</a><button type="button" class="nav-disclosure" aria-label="Toggle Applications menu" aria-expanded="false" aria-controls="nav-submenu-3"><span aria-hidden="true">⌄</span></button><ul class="dropdown-menu" id="nav-submenu-3"><li><a href="/greenhouse-polycarbonate-panels">Greenhouse Panels</a></li><li><a href="/polycarbonate-roofing">Roofing &amp; Patio Covers</a></li><li><a href="/industrial-polycarbonate-glazing">Industrial &amp; Commercial Glazing</a></li></ul></li><li class="nav-dropdown"><a href="/project-tools" class="nav-dropdown-link">Project Tools</a><button type="button" class="nav-disclosure" aria-label="Toggle Project Tools menu" aria-expanded="false" aria-controls="nav-submenu-4"><span aria-hidden="true">⌄</span></button><ul class="dropdown-menu" id="nav-submenu-4"><li><a href="/polycarbonate-thickness-guide">Thickness Guide</a></li><li><a href="/polycarbonate-sheet-calculator">Sheet &amp; Cut Calculator</a></li><li><a href="/polycarbonate-installation-calculator">Installation Calculator</a></li></ul></li><li><a href="/about">About Us</a></li><li><a href="/#contact" class="btn-nav">Request a Quote</a></li></ul></nav></div></header>
+<main id="local-stock-content" tabindex="-1">
     <section class="product-hero">
         <div class="container product-hero-grid">
             <div>
@@ -88,14 +75,17 @@
                         <input type="hidden" name="page" value="Local Stock page">
                         <input type="hidden" name="_subject" value="New Yevro Local Stock Inquiry">
                         <div class="form-row">
-                            <label>Name <input type="text" name="name" placeholder="John Doe" required></label>
+                            <label>Name <input type="text" name="name" autocomplete="name" placeholder="John Doe" required></label>
                             <label>Company (optional) <input type="text" name="company" placeholder="Business name" autocomplete="organization"></label>
                         </div>
-                        <label>Email Address <input type="email" name="email" placeholder="john@company.com" required></label>
-                        <div class="form-row">
+                        <label>Email Address <input type="email" name="email" autocomplete="email" placeholder="john@company.com" required></label>
+                        <label>Project Details
+                            <textarea name="message" rows="4" placeholder="Enter thickness, sheet dimensions, quantity, delivery location and any technical documents you need..."></textarea>
+                        </label>
+                        <details class="optional-order"><summary>Additional order details (optional)</summary><div class="form-row">
                             <label>Material Type
                                 <select name="material">
-                                    <option value="Multiwall">Multiwall Polycarbonate</option>
+                                    <option value="Not sure yet">Not sure yet</option><option value="Multiwall">Multiwall Polycarbonate</option>
                                     <option value="Solid">Solid Polycarbonate</option>
                                     <option value="Profiles / Accessories">Profiles &amp; Accessories</option><option value="Both">Both / Other</option>
                                 </select>
@@ -106,10 +96,9 @@
                             </label>
                         </div>
                         <div class="form-row"><label>Supply option<select name="supply_option"><option value="Not sure yet">Not sure yet</option><option value="Warehouse inventory" selected>Warehouse inventory / project order</option><option value="Wholesale">Wholesale / pallet supply</option><option value="Direct factory shipment">Direct factory shipment</option></select></label><label>Pickup / delivery location<input type="text" name="delivery_location" placeholder="City, province or postal code"></label></div>
-        <label class="checkbox-line"><input type="checkbox" name="technical_documents_requested" value="Yes"> Send me the current TDS / technical documentation</label>
-                        <label>Project Details
-                            <textarea name="message" rows="4" placeholder="Enter thickness, sheet dimensions, quantity, delivery location and any technical documents you need..."></textarea>
-                        </label>
+        </details>
+                        <label class="checkbox-line"><input type="checkbox" name="technical_documents_requested" value="Yes"> Send me the current TDS / technical documentation</label>
+                        
                         <div class="form-actions">
                             <button type="submit" class="btn-primary">Request Pricing &amp; Availability</button>
                         </div>
@@ -120,7 +109,7 @@
         </div>
     </section>
 </main>
-<footer class="site-footer"><div class="container"><div class="footer-brand"><strong>Yevro Polycarbonate Supply</strong><p>Calgary-area pickup. Western Canadian delivery. Factory-direct shipments by quote to Canada and the United States.</p></div><div class="footer-links"><a href="/">Home</a><a href="/about">About Us</a><a href="/multiwall">Multiwall</a><a href="/solid-polycarbonate">Solid</a><a href="/polycarbonate-profiles">Profiles</a><a href="/warehouse-inventory">Local Stock</a><a href="/logistics-delivery">Delivery &amp; Pickup</a><a href="/container-program">Container Program</a><a href="/logistics-delivery#factory-direct">US Factory-Direct Supply</a><a href="/greenhouse-polycarbonate-panels">Greenhouses</a><a href="/polycarbonate-roofing">Roofing &amp; Patio Covers</a><a href="/industrial-polycarbonate-glazing">Industrial Glazing</a><a href="/warranty">Warranty</a><a href="/#contact">Contact</a></div><div class="social-links" aria-label="Follow Yevro"><a href="https://ca.linkedin.com/company/yevro-polycarbonate" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a><a data-social="youtube" hidden target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube" aria-hidden="true"></i> YouTube</a><a data-social="facebook" hidden target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook" aria-hidden="true"></i> Facebook</a><a data-social="instagram" hidden target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" aria-hidden="true"></i> Instagram</a></div><div class="footer-legal"><a href="/terms">Sales Terms &amp; Policies</a><a href="/privacy">Privacy Policy</a></div><p>&copy; <span data-year>2027</span> Yevro Polycarbonate. All rights reserved.</p></div></footer>
+<footer class="site-footer unified-footer"><div class="container"><div class="footer-brand"><strong>Yevro Polycarbonate Supply</strong><p>Calgary-area pickup. Western Canadian delivery. Factory-direct shipments by quote to Canada and the United States.</p></div><nav class="footer-columns" aria-label="Footer navigation"><div><h2>Products</h2><ul><li><a href="/multiwall">Multiwall</a></li><li><a href="/solid-polycarbonate">Solid</a></li><li><a href="/polycarbonate-profiles">Profiles &amp; Accessories</a></li></ul></div><div><h2>Supply &amp; delivery</h2><ul><li><a href="/warehouse-inventory">Local Stock</a></li><li><a href="/logistics-delivery">Delivery &amp; Pickup</a></li><li><a href="/container-program">Container Program</a></li><li><a href="/logistics-delivery#factory-direct">US Factory-Direct Supply</a></li></ul></div><div><h2>Applications</h2><ul><li><a href="/greenhouse-polycarbonate-panels">Greenhouses</a></li><li><a href="/polycarbonate-roofing">Roofing &amp; Patio Covers</a></li><li><a href="/industrial-polycarbonate-glazing">Industrial Glazing</a></li></ul></div><div><h2>Project tools</h2><ul><li><a href="/project-tools">All Project Tools</a></li><li><a href="/polycarbonate-thickness-guide">Thickness Guide</a></li><li><a href="/polycarbonate-sheet-calculator">Sheet &amp; Cut Calculator</a></li><li><a href="/polycarbonate-installation-calculator">Installation Calculator</a></li></ul></div></nav><div class="footer-company"><a href="/">Home</a><a href="/about">About Us</a><a href="/warranty">Warranty</a><a href="/#contact">Contact</a></div><div class="social-links" aria-label="Follow Yevro"><a href="https://ca.linkedin.com/company/yevro-polycarbonate" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a><a data-social="youtube" hidden target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube" aria-hidden="true"></i> YouTube</a><a data-social="facebook" hidden target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook" aria-hidden="true"></i> Facebook</a><a data-social="instagram" hidden target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" aria-hidden="true"></i> Instagram</a></div><div class="footer-legal"><a href="/terms">Sales Terms &amp; Policies</a><a href="/privacy">Privacy Policy</a><a href="/assets/images/licensed/PHOTO-CREDITS.txt">Photo credits</a></div><p>&copy; <span data-year>2027</span> Yevro Polycarbonate. All rights reserved.</p></div></footer>
     <script src="script.js"></script>
 </body>
 </html>
