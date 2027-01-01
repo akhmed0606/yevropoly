@@ -5,6 +5,15 @@ let previous="in", serial=0, current=null;
 const factor=u=>u==="in"?25.4:1, num=(v,u)=>YevroCut.parseSize(v)*factor(u);
 const fmt=(v,u=unit.value)=>Number((v/factor(u)).toFixed(u==="in"?3:2)).toString();
 const dimension=(w,l)=>fmt(w)+" × "+fmt(l)+" "+unit.value;
+const converted=new WeakMap();
+const precise=(mm,u=unit.value)=>Number((mm/factor(u)).toFixed(9)).toString();
+function inputMM(input,u=unit.value){
+ const prior=converted.get(input);
+ return prior&&prior.text===input.value&&prior.unit===u?prior.mm:num(input.value,u);
+}
+function setMM(input,mm,u=unit.value){
+ input.value=precise(mm,u);converted.set(input,{text:input.value,unit:u,mm});
+}
 function invalidate(){current=null;result.hidden=true;$("cut-quote").hidden=true;error.textContent="";}
 function add(w="",l="",q=1){
  const id=++serial, row=document.createElement("div");row.className="cut-row";row.dataset.id=id;
@@ -17,20 +26,28 @@ const incoming=new URLSearchParams(location.search);
 const suppliedMaterial=incoming.get("material"),suppliedThickness=incoming.get("thickness");
 if(["solid","multiwall"].includes(suppliedMaterial)){
  $("cut-material").value=suppliedMaterial;$("cut-rotation").disabled=suppliedMaterial==="multiwall";add();
-}else add(23,47,4);
+}else add();
 if([...$("cut-thickness").options].some(o=>o.value===suppliedThickness))$("cut-thickness").value=suppliedThickness;
+$("cut-example").addEventListener("click",()=>{
+ if(rows.children.length>1||[...rows.querySelectorAll(".cut-dim")].some(i=>i.value.trim()!=="")){
+  if(!window.confirm("Replace the current cut list with an example?"))return;
+ }
+ rows.replaceChildren();serial=0;add("", "",4);
+ const row=rows.lastElementChild;setMM(row.querySelector(".cut-width"),23*25.4);setMM(row.querySelector(".cut-length"),47*25.4);
+ invalidate();row.querySelector("input").focus();
+});
 $("cut-add").addEventListener("click",()=>{if(rows.children.length>=40){error.textContent="Use up to 40 different piece sizes.";return}add();invalidate();rows.lastElementChild.querySelector("input").focus()});
 $("cut-stock").addEventListener("change",()=>{$("cut-custom").hidden=$("cut-stock").value!=="custom";$("cut-custom").querySelectorAll("input").forEach(i=>i.disabled=$("cut-custom").hidden);invalidate()});
 $("cut-material").addEventListener("change",()=>{$("cut-rotation").checked=false;$("cut-rotation").disabled=$("cut-material").value==="multiwall";invalidate()});
-unit.addEventListener("change",()=>{for(const i of form.querySelectorAll(".cut-dim")){if(i.value.trim()!==""){const v=num(i.value,previous);if(Number.isFinite(v))i.value=fmt(v)}}previous=unit.value;invalidate()});
-form.addEventListener("input",invalidate);
+unit.addEventListener("change",()=>{for(const i of form.querySelectorAll(".cut-dim")){if(i.value.trim()!==""){const v=inputMM(i,previous);if(Number.isFinite(v))setMM(i,v)}}previous=unit.value;invalidate()});
+form.addEventListener("input",e=>{if(e.target.matches(".cut-dim"))converted.delete(e.target);invalidate()});
 form.addEventListener("submit",e=>{
  e.preventDefault();invalidate();
  try{
  const stockVal=$("cut-stock").value;
- const stocks=stockVal==="custom"?[{w:num($("cut-stock-w").value,unit.value),l:num($("cut-stock-l").value,unit.value)}]:(stockVal==="compare"?["48x96","48x144","48x192","72x144"]:[stockVal]).map(s=>{const [w,l]=s.split("x").map(Number);return {w:w*25.4,l:l*25.4}});
- const parts=[...rows.children].map(r=>({id:Number(r.dataset.id),w:num(r.querySelector(".cut-width").value,unit.value),l:num(r.querySelector(".cut-length").value,unit.value),qty:Number(r.querySelector(".cut-qty").value)}));
- const opt={kerf:num($("cut-kerf").value,unit.value),trim:num($("cut-trim").value,unit.value),rotate:$("cut-rotation").checked};
+ const stocks=stockVal==="custom"?[{w:inputMM($("cut-stock-w")),l:inputMM($("cut-stock-l"))}]:(stockVal==="compare"?["48x96","48x144","48x192","72x144"]:[stockVal]).map(s=>{const [w,l]=s.split("x").map(Number);return {w:w*25.4,l:l*25.4}});
+ const parts=[...rows.children].map(r=>({id:Number(r.dataset.id),w:inputMM(r.querySelector(".cut-width")),l:inputMM(r.querySelector(".cut-length")),qty:Number(r.querySelector(".cut-qty").value)}));
+ const opt={kerf:inputMM($("cut-kerf")),trim:inputMM($("cut-trim")),rotate:$("cut-rotation").checked};
  const plans=stocks.map(s=>YevroCut.optimize(s,parts,opt));
  const valid=plans.filter(p=>!p.impossible).sort((a,b)=>a.area-b.area||a.sheets.length-b.sheets.length);
  if(!valid.length)throw Error("One or more pieces will not fit the selected stock size(s), with these trim, blade width and rotation settings. Check the dimensions or choose a larger sheet.");
@@ -66,6 +83,6 @@ function render(){
  $("cut-summary").defaultValue=$("cut-summary").value=material+"\nPlanning thickness: "+thickness+"\nSelected nominal sheet: "+dimension(p.stock.w,p.stock.l)+"\nEstimated sheet count: "+p.sheets.length+"\nBlade width: "+fmt(opt.kerf)+" "+unit.value+"; edge trim: "+fmt(opt.trim)+" "+unit.value+" per edge\nRotate pieces: "+(opt.rotate?"Yes":"No")+"\n"+list;
  result.hidden=false;$("cut-quote").hidden=false;result.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 }
-$("cut-download").addEventListener("click",()=>{if(!current)return;const {p}=current,u=unit.value;const records=[["Sheet","Piece","X ("+u+")","Y ("+u+")","Width ("+u+")","Length ("+u+")","Rotated","Stock width ("+u+")","Stock length ("+u+")"]];p.sheets.forEach((s,i)=>s.pieces.forEach(a=>records.push([i+1,"P"+a.id,fmt(a.x),fmt(a.y),fmt(a.w),fmt(a.l),a.turned?"Yes":"No",fmt(p.stock.w),fmt(p.stock.l)])));const url=URL.createObjectURL(new Blob([records.map(r=>r.join(",")).join("\r\n")],{type:"text/csv"}));const a=document.createElement("a");a.href=url;a.download="yevro-cut-layout.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$("cut-download").addEventListener("click",()=>{if(!current)return;const {p}=current,u=unit.value;const records=[["Sheet","Piece","X ("+u+")","Y ("+u+")","Width ("+u+")","Length ("+u+")","Rotated","Stock width ("+u+")","Stock length ("+u+")"]];p.sheets.forEach((s,i)=>s.pieces.forEach(a=>records.push([i+1,"P"+a.id,precise(a.x),precise(a.y),precise(a.w),precise(a.l),a.turned?"Yes":"No",precise(p.stock.w),precise(p.stock.l)])));const url=URL.createObjectURL(new Blob([records.map(r=>r.join(",")).join("\r\n")],{type:"text/csv"}));const a=document.createElement("a");a.href=url;a.download="yevro-cut-layout.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 $("cut-print").addEventListener("click",()=>window.print());
 })();
