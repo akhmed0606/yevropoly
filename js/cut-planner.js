@@ -13,7 +13,12 @@ function add(w="",l="",q=1){
  row.querySelector("button").addEventListener("click",()=>{if(rows.children.length>1){row.remove();invalidate()}else{row.querySelectorAll(".cut-dim").forEach(i=>i.value="");invalidate()}});
  rows.append(row);
 }
-add(23,47,4);
+const incoming=new URLSearchParams(location.search);
+const suppliedMaterial=incoming.get("material"),suppliedThickness=incoming.get("thickness");
+if(["solid","multiwall"].includes(suppliedMaterial)){
+ $("cut-material").value=suppliedMaterial;$("cut-rotation").disabled=suppliedMaterial==="multiwall";add();
+}else add(23,47,4);
+if([...$("cut-thickness").options].some(o=>o.value===suppliedThickness))$("cut-thickness").value=suppliedThickness;
 $("cut-add").addEventListener("click",()=>{if(rows.children.length>=40){error.textContent="Use up to 40 different piece sizes.";return}add();invalidate();rows.lastElementChild.querySelector("input").focus()});
 $("cut-stock").addEventListener("change",()=>{$("cut-custom").hidden=$("cut-stock").value!=="custom";$("cut-custom").querySelectorAll("input").forEach(i=>i.disabled=$("cut-custom").hidden);invalidate()});
 $("cut-material").addEventListener("change",()=>{$("cut-rotation").checked=false;$("cut-rotation").disabled=$("cut-material").value==="multiwall";invalidate()});
@@ -29,12 +34,12 @@ form.addEventListener("submit",e=>{
  const plans=stocks.map(s=>YevroCut.optimize(s,parts,opt));
  const valid=plans.filter(p=>!p.impossible).sort((a,b)=>a.area-b.area||a.sheets.length-b.sheets.length);
  if(!valid.length)throw Error("One or more pieces will not fit the selected stock size(s), with these trim, blade width and rotation settings. Check the dimensions or choose a larger sheet.");
- const p=valid[0];current={p,parts,opt,material:$("cut-material").selectedOptions[0].textContent,plans};
+ const p=valid[0];current={p,parts,opt,material:$("cut-material").selectedOptions[0].textContent,thickness:$("cut-thickness").selectedOptions[0].textContent,plans};
  render();
  }catch(err){error.textContent=err.message}
 });
 function render(){
- const {p,parts,opt,material,plans}=current;
+ const {p,parts,opt,material,thickness,plans}=current;
  $("cut-sheets").textContent=p.sheets.length;
  $("cut-size").textContent=dimension(p.stock.w,p.stock.l);
  $("cut-use").textContent=(p.utilization*100).toFixed(1)+"%";
@@ -58,7 +63,7 @@ function render(){
  }
  $("cut-diagram-note").textContent=(p.sheets.length>24?"First 24 sheets shown. Download the full layout for all sheets. ":"")+(material.startsWith("Multiwall")?"Length runs along the flutes in this plan. Confirm sheet flute direction with your supplier.":"Confirm usable dimensions before cutting.");
  const list=parts.map(x=>"P"+x.id+": "+dimension(x.w,x.l)+" × "+x.qty).join("\n");
- $("cut-summary").defaultValue=$("cut-summary").value=material+"\nSelected nominal sheet: "+dimension(p.stock.w,p.stock.l)+"\nEstimated sheet count: "+p.sheets.length+"\nBlade width: "+fmt(opt.kerf)+" "+unit.value+"; edge trim: "+fmt(opt.trim)+" "+unit.value+" per edge\nRotate pieces: "+(opt.rotate?"Yes":"No")+"\n"+list;
+ $("cut-summary").defaultValue=$("cut-summary").value=material+"\nPlanning thickness: "+thickness+"\nSelected nominal sheet: "+dimension(p.stock.w,p.stock.l)+"\nEstimated sheet count: "+p.sheets.length+"\nBlade width: "+fmt(opt.kerf)+" "+unit.value+"; edge trim: "+fmt(opt.trim)+" "+unit.value+" per edge\nRotate pieces: "+(opt.rotate?"Yes":"No")+"\n"+list;
  result.hidden=false;$("cut-quote").hidden=false;result.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 }
 $("cut-download").addEventListener("click",()=>{if(!current)return;const {p}=current,u=unit.value;const records=[["Sheet","Piece","X ("+u+")","Y ("+u+")","Width ("+u+")","Length ("+u+")","Rotated","Stock width ("+u+")","Stock length ("+u+")"]];p.sheets.forEach((s,i)=>s.pieces.forEach(a=>records.push([i+1,"P"+a.id,fmt(a.x),fmt(a.y),fmt(a.w),fmt(a.l),a.turned?"Yes":"No",fmt(p.stock.w),fmt(p.stock.l)])));const url=URL.createObjectURL(new Blob([records.map(r=>r.join(",")).join("\r\n")],{type:"text/csv"}));const a=document.createElement("a");a.href=url;a.download="yevro-cut-layout.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
