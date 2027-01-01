@@ -3,16 +3,16 @@
 "use strict";
 const EPS=1e-7;
 function parseSize(s){
- s=String(s).trim(); if (/^\d+(?:\.\d+)?$/.test(s)) return Number(s);
+ s=String(s).trim(); if (/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)) return Number(s);
  const m=s.match(/^(?:(\d+)\s+)?(\d+)\/(\d+)$/);
  return m&&Number(m[3])>0?Number(m[1]||0)+Number(m[2])/Number(m[3]):NaN;
 }
 function optimize(stock,parts,options={}){
  const k=options.kerf??0,t=options.trim??0,rotate=!!options.rotate;
  const W=stock.w-2*t,L=stock.l-2*t;
- if (![W,L,k,t].every(Number.isFinite)||W<=0||L<=0||k<0||t<0) throw Error("Check sheet size, trim and blade width.");
+ if (![W,L,k,t].every(Number.isFinite)||W<0.01||L<0.01||stock.w>100000||stock.l>100000||k<0||t<0||k>100000||t>50000) throw Error("Check sheet size, trim and blade width.");
  const all=[];for(const p of parts){
- if(!Number.isFinite(p.w)||!Number.isFinite(p.l)||p.w<=0||p.l<=0||!Number.isInteger(p.qty)||p.qty<1||p.qty>500)throw Error("Enter valid positive dimensions and whole quantities.");
+ if(!Number.isFinite(p.w)||!Number.isFinite(p.l)||p.w<0.01||p.l<0.01||p.w>100000||p.l>100000||!Number.isInteger(p.qty)||p.qty<1||p.qty>500)throw Error("Enter valid positive dimensions and whole quantities.");
  if(all.length+p.qty>500)throw Error("Plan up to 500 pieces at a time.");
  for(let i=0;i<p.qty;i++)all.push({...p,idx:i});
  }
