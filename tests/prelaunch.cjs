@@ -20,10 +20,17 @@ const server=http.createServer((req,res)=>{try{let requestPath=decodeURIComponen
    try{
     await page.goto(base+route,{waitUntil:'domcontentloaded'});assert.equal(await page.locator('h1').count(),1,'one H1');assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://yevropolycarbonate.ca'+route,'canonical');
     const layout=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,header:document.querySelector('.header').getBoundingClientRect().right,images:[...document.images].filter(x=>x.complete&&x.naturalWidth===0).map(x=>x.getAttribute('src'))}));assert(layout.scroll<=layout.width+1,'page overflow');assert(layout.header<=layout.width+1,'header overflow');
-    if(width===1440||width===390){if(['/', '/project-tools','/polycarbonate-sheet-calculator','/polycarbonate-installation-calculator','/polycarbonate-thickness-guide'].includes(route))await page.screenshot({path:path.join(root,'qa-screenshots',(route.slice(1)||'home')+'-'+width+'.png'),fullPage:false,animations:'disabled'});}
+    if(width===1440||width===390){if(['/', '/project-tools','/polycarbonate-sheet-calculator','/polycarbonate-installation-calculator','/polycarbonate-thickness-guide','/polycarbonate-overhead-doors'].includes(route))await page.screenshot({path:path.join(root,'qa-screenshots',(route.slice(1)||'home')+'-'+width+'.png'),fullPage:false,animations:'disabled'});}
+    assert.equal(await page.locator('#main-nav a[href="/polycarbonate-overhead-doors"]').count(),1,'door page navigation');
     console.log('PAGE PASS',width,route)
    }catch(e){failures.push(width+' '+route+' '+e.message)}
   }
+  here='overhead door inquiry';
+  try{
+   await page.goto(base+'/polycarbonate-overhead-doors');assert.equal(await page.locator('input[name=page]').inputValue(),'Overhead Door Glazing page');assert.equal(await page.locator('input[name=_subject]').inputValue(),'New Yevro Overhead Door Manufacturer Inquiry');assert.equal(await page.locator('#main-nav a[aria-current=page]').getAttribute('href'),'/polycarbonate-overhead-doors');
+   await page.getByRole('link',{name:'Request Manufacturer Pricing',exact:true}).click();assert(page.url().endsWith('#quote'));
+   let sent=false;const handler=async route=>{assert(route.request().postData().includes('New Yevro Overhead Door Manufacturer Inquiry')||route.request().postData().includes('New+Yevro+Overhead+Door+Manufacturer+Inquiry'));sent=true;await route.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:'{"ok":true}'})};await page.route('https://formspree.io/**',handler);await page.locator('#contact-form input[name=name]').fill('QA Door Buyer');await page.locator('#contact-form input[name=email]').fill('test@example.com');await page.locator('#contact-form button[type=submit]').click();await page.getByText('Thanks! We have received your inquiry',{exact:false}).waitFor();assert(sent);await page.unroute('https://formspree.io/**',handler);
+  }catch(e){failures.push(width+' door inquiry '+e.message)}
   here='end-to-end tools';
   try{
    await page.goto(base+'/');const menu=page.locator('.mobile-toggle'),project=page.getByRole('button',{name:'Toggle Project Tools menu'});if(width<=1200)await menu.click();await project.click();assert.equal(await project.getAttribute('aria-expanded'),'true');await page.locator('#main-nav').getByRole('link',{name:'Thickness Guide',exact:true}).click();assert(page.url().endsWith('/polycarbonate-thickness-guide'));
