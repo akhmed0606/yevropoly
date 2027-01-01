@@ -18,6 +18,35 @@ document.addEventListener('DOMContentLoaded', () => {
         toggleIcon?.classList.toggle('fa-bars', !open);
         toggleIcon?.classList.toggle('fa-times', open);
     }
+    navMenu?.querySelectorAll('.nav-dropdown').forEach((group, i) => {
+        const link = group.querySelector('.nav-dropdown-link');
+        const submenu = group.querySelector('.dropdown-menu');
+        if (!link || !submenu) return;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'nav-disclosure';
+        submenu.id = 'nav-submenu-' + i;
+        button.setAttribute('aria-controls', submenu.id);
+        button.setAttribute('aria-label', 'Toggle ' + link.textContent.trim() + ' menu');
+        button.textContent = '⌄';
+        const expand = open => {
+            group.classList.toggle('is-open', open);
+            button.setAttribute('aria-expanded', String(open));
+        };
+        expand(!!submenu.querySelector('[aria-current="page"]'));
+        button.addEventListener('click', () => expand(!group.classList.contains('is-open')));
+        link.after(button);
+        group.classList.add('has-disclosure');
+    });
+    document.querySelectorAll('a[href="#technical-request"]').forEach(link => {
+        link.addEventListener('click', () => {
+            const checkbox = document.getElementById('technical-request');
+            if (checkbox?.type === 'checkbox') {
+                checkbox.checked = true;
+                checkbox.focus({preventScroll:true});
+            }
+        });
+    });
     mobileToggle?.addEventListener('click', () => setMenu(!navMenu?.classList.contains('active')));
     navMenu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
     document.addEventListener('keydown', e => {
