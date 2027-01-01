@@ -18,6 +18,11 @@ function addZone(values={}){
 }
 function updateButtons(){zones.querySelectorAll(".install-remove").forEach(b=>b.disabled=zones.children.length===1);$("install-add").disabled=zones.children.length>=20}
 addZone();
+const incoming=new URLSearchParams(location.search);
+const projectNames={greenhouse:"Greenhouse",patio:"Patio or pergola cover",glazing:"Commercial roof or wall",other:"Other multiwall glazing"};
+const suppliedProject=projectNames[incoming.get("project")],suppliedThickness=incoming.get("thickness")+" mm";
+if([...$("install-project").options].some(o=>o.value===suppliedProject))$("install-project").value=suppliedProject;
+if([...$("install-thickness").options].some(o=>o.value===suppliedThickness))$("install-thickness").value=suppliedThickness;
 $("install-add").addEventListener("click",()=>{let el=addZone();if(el){invalidate();el.querySelector("[data-name]").focus()}});
 $("install-example").addEventListener("click",()=>{zones.replaceChildren();serialReset();$("install-project").value="Patio or pergola cover";const f=factor(unit.value);addZone({name:"Patio cover",width:Number((12*.3048/f).toFixed(8)),run:Number((8*.3048/f).toFixed(8)),cover:Number((4*.3048/f).toFixed(8)),repeat:1});invalidate();zones.querySelector("[data-width]").focus()});
 function serialReset(){count=0}
