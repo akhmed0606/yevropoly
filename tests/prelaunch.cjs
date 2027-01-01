@@ -20,11 +20,19 @@ const server=http.createServer((req,res)=>{try{let requestPath=decodeURIComponen
    try{
     await page.goto(base+route,{waitUntil:'domcontentloaded'});assert.equal(await page.locator('h1').count(),1,'one H1');assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://yevropolycarbonate.ca'+route,'canonical');
     const layout=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,header:document.querySelector('.header').getBoundingClientRect().right,images:[...document.images].filter(x=>x.complete&&x.naturalWidth===0).map(x=>x.getAttribute('src'))}));assert(layout.scroll<=layout.width+1,'page overflow');assert(layout.header<=layout.width+1,'header overflow');
-    if(width===1440||width===390){if(['/', '/project-tools','/polycarbonate-sheet-calculator','/polycarbonate-installation-calculator','/polycarbonate-thickness-guide','/polycarbonate-overhead-doors'].includes(route))await page.screenshot({path:path.join(root,'qa-screenshots',(route.slice(1)||'home')+'-'+width+'.png'),fullPage:false,animations:'disabled'});}
+    if(width===1440||width===390){if(['/', '/project-tools','/polycarbonate-sheet-calculator','/polycarbonate-installation-calculator','/polycarbonate-thickness-guide','/polycarbonate-overhead-doors','/resources'].includes(route))await page.screenshot({path:path.join(root,'qa-screenshots',(route.slice(1)||'home')+'-'+width+'.png'),fullPage:false,animations:'disabled'});}
     assert.equal(await page.locator('#main-nav a[href="/polycarbonate-overhead-doors"]').count(),1,'door page navigation');
+    assert.equal(await page.locator('#main-nav a[href="/resources"]').count(),1,'resources navigation');
+    assert.equal(await page.locator('.footer-company a[href="/resources"]').count(),1,'resources footer');
     console.log('PAGE PASS',width,route)
    }catch(e){failures.push(width+' '+route+' '+e.message)}
   }
+  here='resources navigation';
+  try{
+   await page.goto(base+'/');if(width<=1200)await page.locator('.mobile-toggle').click();await page.locator('#main-nav a[href="/resources"]').click();assert(page.url().endsWith('/resources'));assert.equal(await page.locator('#main-nav a[aria-current="page"]').getAttribute('href'),'/resources');
+   assert.equal(await page.locator('.resource-card').count(),11);await page.getByRole('navigation',{name:'Resource categories'}).getByRole('link',{name:'Free calculators'}).click();assert(page.url().endsWith('#calculators'));await page.locator('.resource-card a[href="/polycarbonate-sheet-calculator"]').click();assert(page.url().endsWith('/polycarbonate-sheet-calculator'));
+   await page.goto(base+'/resources');await page.locator('.resource-card a[href="/polycarbonate-overhead-doors"]').click();assert(page.url().endsWith('/polycarbonate-overhead-doors'));console.log('RESOURCES PASS',width);
+  }catch(e){failures.push(width+' resources flow '+e.message)}
   here='overhead door inquiry';
   try{
    await page.goto(base+'/polycarbonate-overhead-doors');assert.equal(await page.locator('input[name=page]').inputValue(),'Overhead Door Glazing page');assert.equal(await page.locator('input[name=_subject]').inputValue(),'New Yevro Overhead Door Manufacturer Inquiry');assert.equal(await page.locator('#main-nav a[aria-current=page]').getAttribute('href'),'/polycarbonate-overhead-doors');
