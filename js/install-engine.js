@@ -12,7 +12,7 @@ function estimate(zones,opts={}){
  if(!["h","snap","other"].includes(opts.connector??"h"))throw Error("Choose a joining system.");
  const details=zones.map((z,i)=>{
   const width=positive(z.width,"surface width"),run=positive(z.run,"panel run"),cover=positive(z.cover,"effective panel coverage"),repeat=whole(z.repeat,"surface quantity",100);
-  const panels=ceil(width/cover);if(panels<1||panels>500||panels*repeat>5000)throw Error("Use up to 500 panels per surface and 5,000 per repeated surface group.");
+  const panels=Math.max(1,ceil(width/cover));if(panels<1||panels>500||panels*repeat>5000)throw Error("Use up to 500 panels per surface and 5,000 per repeated surface group.");
   const last=width-(panels-1)*cover;
   const endWidth=z.endWidth==null?width:positive(z.endWidth,"total measured open-end width");
   return {name:z.name||"Surface "+(i+1),width,run,cover,repeat,panels,last,endWidth,estimatedEnds:z.endWidth==null,area:width*run*repeat,totalPanels:panels*repeat,joints:(panels-1)*repeat,joinLength:(panels-1)*run*repeat,edgeLength:2*run*repeat,tapeLength:endWidth*repeat,capLength:endWidth*repeat*endCaps};
@@ -22,7 +22,7 @@ function estimate(zones,opts={}){
  const panels=total("totalPanels"), joints=total("joints"),join=total("joinLength"),caps=total("capLength"),tape=total("tapeLength");
  let fasteners=null;
  if(opts.fastener){const f=opts.fastener,run=positive(f.run,"fastening run length"),spacing=positive(f.spacing,"approved fastener spacing"),runs=whole(f.runs,"fastening run count",100000);
- const count=(ceil(run/spacing)+1)*runs;if(count>10000000)throw Error("Fastener count is too large. Check your units.");fasteners={count,withReserve:ceil(count*multiple)};}
+ const count=(Math.max(1,ceil(run/spacing))+1)*runs;if(count>10000000)throw Error("Fastener count is too large. Check your units.");fasteners={count,withReserve:ceil(count*multiple)};}
  const material=[
  {name:opts.connector==="snap"?"Snap-cap joining assemblies":opts.connector==="other"?"Joining profiles (system to confirm)":"H joining profiles",length:join,withReserve:join*multiple,runs:joints},
  {name:"U end profiles",length:caps,withReserve:caps*multiple},
