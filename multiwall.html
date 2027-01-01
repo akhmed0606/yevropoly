@@ -33,6 +33,7 @@
     </style>
 </head>
 <body class="product-page">
+    <a class="skip-link" href="#multiwall-content">Skip to content</a>
     <header class="header">
         <div class="container nav-container">
             <a href="/" class="logo">
@@ -40,16 +41,16 @@
             </a>
             <button class="mobile-toggle" type="button" aria-label="Open navigation" aria-controls="main-nav" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button>
              <nav class="nav-menu" id="main-nav" aria-label="Main navigation"><ul>
-        <li><a href="/">Home</a></li><li><a href="/about">About Us</a></li>
+        
         <li class="nav-dropdown"><a href="/#products" class="nav-dropdown-link active-link">Products <i class="fas fa-chevron-down" aria-hidden="true"></i></a><ul class="dropdown-menu"><li><a href="/multiwall" class="active-link" aria-current="page">Multiwall Polycarbonate</a></li><li><a href="/solid-polycarbonate">Solid Polycarbonate</a></li><li><a href="/polycarbonate-profiles">Profiles &amp; Accessories</a></li></ul></li>
         <li><a href="/warehouse-inventory">Local Stock</a></li>
         <li class="nav-dropdown"><a href="/logistics-delivery" class="nav-dropdown-link">Supply Options <i class="fas fa-chevron-down" aria-hidden="true"></i></a><ul class="dropdown-menu"><li><a href="/logistics-delivery">Logistics &amp; Delivery</a></li><li><a href="/container-program">Container Program</a></li><li><a href="/logistics-delivery#factory-direct">US Factory-Direct Supply</a></li></ul></li>
         <li class="nav-dropdown"><a href="/#industries" class="nav-dropdown-link">Applications <i class="fas fa-chevron-down" aria-hidden="true"></i></a><ul class="dropdown-menu"><li><a href="/greenhouse-polycarbonate-panels">Greenhouse Panels</a></li><li><a href="/polycarbonate-roofing">Roofing &amp; Patio Covers</a></li><li><a href="/industrial-polycarbonate-glazing">Industrial &amp; Commercial Glazing</a></li></ul></li>
-        <li><a href="/warranty">Warranty</a></li><li><a href="/#contact" class="btn-nav">Contact Us</a></li></ul></nav>
+        <li><a href="/about">About Us</a></li><li><a href="#quote" class="btn-nav">Request a Quote</a></li></ul></nav>
         </div>
     </header>
 
-    <main id="multiwall-content">
+    <main id="multiwall-content" tabindex="-1">
     <section class="product-hero">
         <div class="container product-hero-grid">
             <div>
@@ -238,11 +239,14 @@
                         <input type="hidden" name="page" value="Multiwall product page">
                         <input type="hidden" name="_subject" value="New Yevro Multiwall Quote Request">
                         <div class="form-row">
-                            <label>Name <input type="text" name="name" placeholder="John Doe" required></label>
+                            <label>Name <input type="text" name="name" autocomplete="name" placeholder="John Doe" required></label>
                             <label>Company (optional) <input type="text" name="company" placeholder="Business name" autocomplete="organization"></label>
                         </div>
-                        <label>Email Address <input type="email" name="email" placeholder="john@company.com" required></label>
-                        <div class="form-row">
+                        <label>Email Address <input type="email" name="email" autocomplete="email" placeholder="john@company.com" required></label>
+                        <label>Project Details
+                            <textarea name="message" rows="4" placeholder="Tell us the thickness, colour, sheet size, quantity, delivery location, or which TDS you need..."></textarea>
+                        </label>
+                        <details class="optional-order"><summary>Additional order details (optional)</summary><div class="form-row">
                             <label>Material Type
                                 <select name="material">
                                     <option value="Multiwall Polycarbonate">Multiwall Polycarbonate</option><option value="Solid Polycarbonate">Solid Polycarbonate</option><option value="Profiles / Accessories">Profiles / Accessories</option><option value="Both / Other">Both / Other</option>
@@ -255,10 +259,9 @@
                         </div>
                         <div class="form-row"><label>Supply option<select name="supply_option"><option value="Not sure yet">Not sure yet</option><option value="Warehouse inventory">Warehouse inventory / project order</option><option value="Wholesale">Wholesale / pallet supply</option><option value="Direct factory shipment">Direct factory shipment</option></select></label><label>Pickup / delivery location<input type="text" name="delivery_location" placeholder="City, province/state, postal/ZIP code"></label></div>
         <label>Country<select name="country"><option value="Canada">Canada</option><option value="United States">United States</option><option value="Other">Other</option></select></label>
+                        </details>
                         <label class="checkbox-line"><input id="technical-request" type="checkbox" name="technical_documents_requested" value="Yes"> Send me the current TDS / technical documentation</label>
-                        <label>Project Details
-                            <textarea name="message" rows="4" placeholder="Tell us the thickness, colour, sheet size, quantity, delivery location, or which TDS you need..."></textarea>
-                        </label>
+                        
                         <div class="form-actions">
                             <button type="submit" class="btn-primary">Request Pricing &amp; Availability</button>
                         </div>
